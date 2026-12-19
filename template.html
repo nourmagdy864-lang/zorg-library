@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة زورج — كل الملفات في مكان واحد</title>
+<meta name="description" content="كل الصور والفيديوهات اللي بعتها زورج ميديا، في صفحة واحدة تنزّلها منها على الموبايل.">
+<meta name="theme-color" content="#08080A">
+<meta property="og:title" content="مكتبة زورج">
+<meta property="og:description" content="كل الصور والفيديوهات في مكان واحد — نزّلها من هنا.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo-lockup.png">
+<link rel="icon" href="assets/logo-lockup.png">
+<style>
+@font-face{font-family:'PlexAr';src:url('fonts/ibm-plex-sans-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF}
+@font-face{font-family:'PlexAr';src:url('fonts/ibm-plex-sans-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:'ChangaAr';src:url('fonts/changa-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011}
+:root{
+  --ink:#08080A; --card:#0E0E12; --card2:#121218; --line:#1E1E25;
+  --fg:#F4F2EF; --muted:#A29E9A; --dim:#6E6A67; --orange:#FF6A2A; --orange2:#FF8A4C;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ink); color:var(--fg);
+  font-family:'PlexAr',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  line-height:1.65; overflow-x:hidden;
+  background-image:radial-gradient(680px 380px at 82% -8%,rgba(255,106,42,.14),transparent 62%),
+                   radial-gradient(520px 300px at 8% 4%,rgba(255,106,42,.06),transparent 60%);
+  background-repeat:no-repeat;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(8,8,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:11px;height:58px}
+.top img{height:30px;width:auto;flex:0 0 auto}
+.top .t1{font-size:15px;font-weight:600;line-height:1.15}
+.top .t2{font-size:10.5px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+
+/* hero */
+.hero{padding:26px 0 6px}
+.hero h1{
+  font-family:'ChangaAr','PlexAr',system-ui,sans-serif;font-weight:700;
+  font-size:clamp(27px,8.4vw,44px);line-height:1.24;margin:0 0 8px;letter-spacing:-.01em;
+}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;max-width:34em}
+.hero .en{margin-top:7px;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:7px 12px;font-size:12.5px;color:var(--muted)}
+.stat b{color:var(--fg);font-weight:600}
+
+/* nav chips */
+.nav{position:sticky;top:58px;z-index:35;background:linear-gradient(180deg,rgba(8,8,10,.96),rgba(8,8,10,.9));border-bottom:1px solid var(--line);margin-top:14px}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav .wrap::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;white-space:nowrap}
+.chip:active{background:var(--orange);color:#0A0A0A;border-color:var(--orange)}
+
+/* groups */
+.group{padding-top:30px;scroll-margin-top:118px}
+.group-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.group-head h2{font-family:'ChangaAr','PlexAr',sans-serif;font-size:20px;margin:0;font-weight:700}
+.group-head .en{font-size:11px;color:var(--dim);letter-spacing:.13em;text-transform:uppercase}
+.group-head .count{margin-inline-start:auto;font-size:11.5px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr;gap:13px}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.media{position:relative;background:#0B0B0E;aspect-ratio:4/3;overflow:hidden}
+.media[data-ar="9/16"]{aspect-ratio:4/5}
+.media[data-ar="16/9"]{aspect-ratio:16/9}
+.media[data-ar="1/1"]{aspect-ratio:1/1}
+.card.playing .media{aspect-ratio:auto}
+.thumb-btn{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.thumb-btn img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(8,8,10,.62);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(4px)}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--orange2);transform:translateX(2px)}
+.badge{position:absolute;top:9px;inset-inline-start:9px;font-size:10.5px;letter-spacing:.03em;background:rgba(8,8,10,.74);border:1px solid rgba(255,255,255,.14);color:#DCD8D4;border-radius:7px;padding:2px 7px;backdrop-filter:blur(4px)}
+.player{width:100%;height:auto;background:#000;display:none}
+.card.playing .player{display:block}
+.card.playing .thumb-btn{display:none}
+.body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-width:0}
+.body h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.meta{margin:0;font-size:11.5px;color:var(--dim);line-height:1.5}
+.dl{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--orange);color:#0A0A0A;font-weight:600;font-size:13.5px;
+  border-radius:10px;padding:9px 12px;min-height:42px;
+}
+.dl:active{background:var(--orange2)}
+.dl svg{width:17px;height:17px;flex:0 0 auto}
+.dl .sz{font-weight:400;opacity:.72;font-size:11.5px}
+
+.foot{margin:44px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.foot img{height:22px;width:auto;opacity:.9}
+.foot .sp{margin-inline-start:auto}
+.hint{font-size:12px;color:var(--dim);margin:14px 0 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/logo-lockup.png" alt="Zorg Media">
+    <div>
+      <div class="t1">مكتبة زورج</div>
+      <div class="t2">Zorg Library</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>كل اللي بعتّه لك،<br><em>في لينك واحد.</em></h1>
+    <p>افتح من الموبايل، شوف الصورة أو شغّل الفيديو، ونزّل الملف الأصلي بضغطة. مفيش حاجة هتتوه في الواتساب تاني.</p>
+    <p class="en">Every image and video, one link. Tap to download the original file.</p>
+    <div class="stats">
+      <span class="stat"><b>{{TOTAL}}</b> ملف</span>
+      <span class="stat"><b>{{GROUPS}}</b> مشاريع</span>
+      <span class="stat">الأحدث الأول</span>
+    </div>
+  </div>
+</main>
+
+<nav class="nav">
+  <div class="wrap">
+{{NAV}}
+  </div>
+</nav>
+
+<main class="wrap">
+{{SECTIONS}}
+
+  <p class="hint">كل ملف هنا هو النسخة الأصلية اللي اتبعتت لك. الصور بتتفتح بالحجم الكامل، والفيديو بيشتغل جوه الصفحة أو بتنزّله.</p>
+
+  <footer class="foot">
+    <img src="assets/logo-lockup.png" alt="Zorg Media">
+    <span>زورج ميديا</span>
+    <span class="sp">Zorg Media</span>
+  </footer>
+</main>
+
+<script>
+document.querySelectorAll('.thumb-btn').forEach(function(btn){
+  var card = btn.closest('.card');
+  var v = card && card.querySelector('.player');
+  if(!v) return;
+  btn.addEventListener('click', function(){
+    if(!v.getAttribute('src')){ v.setAttribute('src', v.dataset.src); v.load(); }
+    card.classList.add('playing');
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  });
+});
+document.querySelectorAll('.nav .chip').forEach(function(c){
+  c.addEventListener('click', function(){
+    document.querySelectorAll('.nav .chip').forEach(function(x){x.style.background='';x.style.color='';x.style.borderColor='';});
+  });
+});
+</script>
+</body>
+</html>
