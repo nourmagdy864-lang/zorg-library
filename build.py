@@ -122,7 +122,7 @@ def build():
           {badge}
         </a>'''
         return f'''      <article class="card" id="{it['id']}">
-        <div class="media">{media}</div>
+        <div class="media" data-ar="{it['ar']}">{media}</div>
         <div class="body">
           <h3>{it['title_ar']}</h3>
           <p class="meta">{it['date_ar']} · {it['size']} · {it['kind_ar']}</p>

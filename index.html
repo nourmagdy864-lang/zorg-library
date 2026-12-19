@@ -55,7 +55,7 @@ img,video{display:block;max-width:100%}
 .stat b{color:var(--fg);font-weight:600}
 
 /* nav chips */
-.nav{position:sticky;top:58px;z-index:35;background:linear-gradient(180deg,rgba(8,8,10,.96),rgba(8,8,10,.9));border-bottom:1px solid var(--line);margin-top:14px}
+.nav{position:sticky;top:58px;z-index:35;background:var(--ink);border-bottom:1px solid var(--line);margin-top:14px}
 .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav .wrap::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;white-space:nowrap}
@@ -149,7 +149,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="senyorita-ad">
-        <div class="media"><video class="player" controls playsinline preload="none" poster="thumbs/senyorita-ad.webp" data-src="assets/senyorita-ad-v2-ec646f3c.mp4"></video>
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/senyorita-ad.webp" data-src="assets/senyorita-ad-v2-ec646f3c.mp4"></video>
         <button class="thumb-btn" type="button" aria-label="شغّل إعلان سينيوريتا — المنيو والطلب">
           <img src="thumbs/senyorita-ad.webp" alt="إعلان سينيوريتا — المنيو والطلب" loading="lazy" decoding="async" width="640" height="360">
           <span class="play" aria-hidden="true"></span>
@@ -165,7 +165,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="senyorita-qr">
-        <div class="media"><a class="thumb-btn" href="assets/senyorita-qr-pink-eyes-5d85a6af-84bde5c6.png" target="_blank" rel="noopener">
+        <div class="media" data-ar="1/1"><a class="thumb-btn" href="assets/senyorita-qr-pink-eyes-5d85a6af-84bde5c6.png" target="_blank" rel="noopener">
           <img src="thumbs/senyorita-qr.webp" alt="كارت QR سينيوريتا" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -188,7 +188,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="nar-demo">
-        <div class="media"><video class="player" controls playsinline preload="none" poster="thumbs/nar-demo.webp" data-src="assets/nar-demo-v2-7d91f8cb.mp4"></video>
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/nar-demo.webp" data-src="assets/nar-demo-v2-7d91f8cb.mp4"></video>
         <button class="thumb-btn" type="button" aria-label="شغّل نار — ديمو الموقع بصوت">
           <img src="thumbs/nar-demo.webp" alt="نار — ديمو الموقع بصوت" loading="lazy" decoding="async" width="640" height="360">
           <span class="play" aria-hidden="true"></span>
@@ -213,7 +213,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="bariq-demo">
-        <div class="media"><video class="player" controls playsinline preload="none" poster="thumbs/bariq-demo.webp" data-src="assets/bariq-demo-v2-6bc575b9.mp4"></video>
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/bariq-demo.webp" data-src="assets/bariq-demo-v2-6bc575b9.mp4"></video>
         <button class="thumb-btn" type="button" aria-label="شغّل بريق — ديمو عيادة الأسنان">
           <img src="thumbs/bariq-demo.webp" alt="بريق — ديمو عيادة الأسنان" loading="lazy" decoding="async" width="640" height="360">
           <span class="play" aria-hidden="true"></span>
@@ -238,7 +238,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="zorg-ad-40s">
-        <div class="media"><video class="player" controls playsinline preload="none" poster="thumbs/zorg-ad-40s.webp" data-src="assets/zorg_ad_40s_v2-2a70d75b.mp4"></video>
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/zorg-ad-40s.webp" data-src="assets/zorg_ad_40s_v2-2a70d75b.mp4"></video>
         <button class="thumb-btn" type="button" aria-label="شغّل إعلان زورج — ٤٠ ثانية">
           <img src="thumbs/zorg-ad-40s.webp" alt="إعلان زورج — ٤٠ ثانية" loading="lazy" decoding="async" width="640" height="360">
           <span class="play" aria-hidden="true"></span>
@@ -254,7 +254,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="zorg-promo-reel">
-        <div class="media"><video class="player" controls playsinline preload="none" poster="thumbs/zorg-promo-reel.webp" data-src="assets/promo_reel_v2-64b5fba6.mp4"></video>
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/zorg-promo-reel.webp" data-src="assets/promo_reel_v2-64b5fba6.mp4"></video>
         <button class="thumb-btn" type="button" aria-label="شغّل ريل زورج — شغلنا">
           <img src="thumbs/zorg-promo-reel.webp" alt="ريل زورج — شغلنا" loading="lazy" decoding="async" width="640" height="360">
           <span class="play" aria-hidden="true"></span>
@@ -279,7 +279,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="office-balcony">
-        <div class="media"><a class="thumb-btn" href="assets/zorg-balcony-walk-eye-71218e11.png" target="_blank" rel="noopener">
+        <div class="media" data-ar="9/16"><a class="thumb-btn" href="assets/zorg-balcony-walk-eye-71218e11.png" target="_blank" rel="noopener">
           <img src="thumbs/office-balcony.webp" alt="مكتب 3D — البلكونة على البحر" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -293,7 +293,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="office-bridge">
-        <div class="media"><a class="thumb-btn" href="assets/zorg-bridge-piers-f2ef0f3e.png" target="_blank" rel="noopener">
+        <div class="media" data-ar="16/9"><a class="thumb-btn" href="assets/zorg-bridge-piers-f2ef0f3e.png" target="_blank" rel="noopener">
           <img src="thumbs/office-bridge.webp" alt="مكتب 3D — كوبري ستانلي" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -307,7 +307,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="office-demo">
-        <div class="media"><video class="player" controls playsinline preload="none" poster="thumbs/office-demo.webp" data-src="assets/zorg-office-demo-fd4b98e7.mp4"></video>
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/office-demo.webp" data-src="assets/zorg-office-demo-fd4b98e7.mp4"></video>
         <button class="thumb-btn" type="button" aria-label="شغّل مكتب زورج 3D — ديمو">
           <img src="thumbs/office-demo.webp" alt="مكتب زورج 3D — ديمو" loading="lazy" decoding="async" width="640" height="360">
           <span class="play" aria-hidden="true"></span>
@@ -332,7 +332,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="karasa-home">
-        <div class="media"><a class="thumb-btn" href="assets/alkarasa-zorg-home-fd20f65b.png" target="_blank" rel="noopener">
+        <div class="media" data-ar="9/16"><a class="thumb-btn" href="assets/alkarasa-zorg-home-fd20f65b.png" target="_blank" rel="noopener">
           <img src="thumbs/karasa-home.webp" alt="الكراسة — الشاشة الرئيسية" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -346,7 +346,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="karasa-transfers">
-        <div class="media"><a class="thumb-btn" href="assets/alkarasa-zorg-transfers-1e58568d.png" target="_blank" rel="noopener">
+        <div class="media" data-ar="9/16"><a class="thumb-btn" href="assets/alkarasa-zorg-transfers-1e58568d.png" target="_blank" rel="noopener">
           <img src="thumbs/karasa-transfers.webp" alt="الكراسة — التحويلات" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -369,7 +369,7 @@ img,video{display:block;max-width:100%}
       </header>
       <div class="grid">
       <article class="card" id="kit-cover">
-        <div class="media"><a class="thumb-btn" href="assets/01-whop-cover-c485fae2.jpg" target="_blank" rel="noopener">
+        <div class="media" data-ar="16/9"><a class="thumb-btn" href="assets/01-whop-cover-c485fae2.jpg" target="_blank" rel="noopener">
           <img src="thumbs/kit-cover.webp" alt="غلاف كيت اللاندنج — عربي وإنجليزي" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -383,7 +383,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="kit-restaurant">
-        <div class="media"><a class="thumb-btn" href="assets/02-whop-preview-restaurant-9c6ea46b.jpg" target="_blank" rel="noopener">
+        <div class="media" data-ar="16/9"><a class="thumb-btn" href="assets/02-whop-preview-restaurant-9c6ea46b.jpg" target="_blank" rel="noopener">
           <img src="thumbs/kit-restaurant.webp" alt="معاينة الكيت — مطعم" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -397,7 +397,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="kit-cafe">
-        <div class="media"><a class="thumb-btn" href="assets/03-whop-preview-cafe-49317e5e.jpg" target="_blank" rel="noopener">
+        <div class="media" data-ar="16/9"><a class="thumb-btn" href="assets/03-whop-preview-cafe-49317e5e.jpg" target="_blank" rel="noopener">
           <img src="thumbs/kit-cafe.webp" alt="معاينة الكيت — كافيه" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
@@ -411,7 +411,7 @@ img,video{display:block;max-width:100%}
         </div>
       </article>
       <article class="card" id="kit-clinic">
-        <div class="media"><a class="thumb-btn" href="assets/04-whop-preview-clinic-f891e65a.jpg" target="_blank" rel="noopener">
+        <div class="media" data-ar="16/9"><a class="thumb-btn" href="assets/04-whop-preview-clinic-f891e65a.jpg" target="_blank" rel="noopener">
           <img src="thumbs/kit-clinic.webp" alt="معاينة الكيت — عيادة" loading="lazy" decoding="async" width="640" height="360">
           <span class="badge">صورة</span>
         </a></div>
