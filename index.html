@@ -17,7 +17,7 @@
 @font-face{font-family:'ChangaAr';src:url('fonts/changa-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011}
 :root{
   --ink:#08080A; --card:#0E0E12; --card2:#121218; --line:#1E1E25;
-  --fg:#F4F2EF; --muted:#A29E9A; --dim:#6E6A67; --orange:#FF6A2A; --orange2:#FF8A4C;
+  --fg:#F4F2EF; --muted:#A29E9A; --dim:#6E6A67; --brand:#8E1B36; --brand2:#B8365C;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -25,8 +25,8 @@ body{
   margin:0; background:var(--ink); color:var(--fg);
   font-family:'PlexAr',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   line-height:1.65; overflow-x:hidden;
-  background-image:radial-gradient(680px 380px at 82% -8%,rgba(255,106,42,.14),transparent 62%),
-                   radial-gradient(520px 300px at 8% 4%,rgba(255,106,42,.06),transparent 60%);
+  background-image:radial-gradient(680px 380px at 82% -8%,rgba(142,27,54,.30),transparent 62%),
+                   radial-gradient(520px 300px at 8% 4%,rgba(142,27,54,.14),transparent 60%);
   background-repeat:no-repeat;
   padding-bottom:env(safe-area-inset-bottom);
 }
@@ -47,7 +47,7 @@ img,video{display:block;max-width:100%}
   font-family:'ChangaAr','PlexAr',system-ui,sans-serif;font-weight:700;
   font-size:clamp(27px,8.4vw,44px);line-height:1.24;margin:0 0 8px;letter-spacing:-.01em;
 }
-.hero h1 em{color:var(--orange);font-style:normal}
+.hero h1 em{color:var(--brand);font-style:normal}
 .hero p{margin:0;color:var(--muted);font-size:14.5px;max-width:34em}
 .hero .en{margin-top:7px;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
@@ -59,7 +59,7 @@ img,video{display:block;max-width:100%}
 .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav .wrap::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;white-space:nowrap}
-.chip:active{background:var(--orange);color:#0A0A0A;border-color:var(--orange)}
+.chip:active{background:var(--brand);color:var(--fg);border-color:var(--brand)}
 
 /* groups */
 .group{padding-top:30px;scroll-margin-top:118px}
@@ -83,7 +83,7 @@ img,video{display:block;max-width:100%}
 .thumb-btn{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
 .thumb-btn img{width:100%;height:100%;object-fit:cover}
 .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(8,8,10,.62);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(4px)}
-.play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--orange2);transform:translateX(2px)}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--brand2);transform:translateX(2px)}
 .badge{position:absolute;top:9px;inset-inline-start:9px;font-size:10.5px;letter-spacing:.03em;background:rgba(8,8,10,.74);border:1px solid rgba(255,255,255,.14);color:#DCD8D4;border-radius:7px;padding:2px 7px;backdrop-filter:blur(4px)}
 .player{width:100%;height:auto;background:#000;display:none}
 .card.playing .player{display:block}
@@ -93,10 +93,10 @@ img,video{display:block;max-width:100%}
 .meta{margin:0;font-size:11.5px;color:var(--dim);line-height:1.5}
 .dl{
   margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  background:var(--orange);color:#0A0A0A;font-weight:600;font-size:13.5px;
+  background:var(--brand);color:var(--fg);font-weight:600;font-size:13.5px;
   border-radius:10px;padding:9px 12px;min-height:42px;
 }
-.dl:active{background:var(--orange2)}
+.dl:active{background:var(--brand2)}
 .dl svg{width:17px;height:17px;flex:0 0 auto}
 .dl .sz{font-weight:400;opacity:.72;font-size:11.5px}
 
@@ -124,8 +124,8 @@ img,video{display:block;max-width:100%}
     <p>افتح من الموبايل، شوف الصورة أو شغّل الفيديو، ونزّل الملف الأصلي بضغطة. مفيش حاجة هتتوه في الواتساب تاني.</p>
     <p class="en">Every image and video, one link. Tap to download the original file.</p>
     <div class="stats">
-      <span class="stat"><b>22</b> ملف</span>
-      <span class="stat"><b>9</b> مشاريع</span>
+      <span class="stat"><b>23</b> ملف</span>
+      <span class="stat"><b>10</b> مشاريع</span>
       <span class="stat">الأحدث الأول</span>
     </div>
   </div>
@@ -133,6 +133,7 @@ img,video{display:block;max-width:100%}
 
 <nav class="nav">
   <div class="wrap">
+        <a class="chip" href="#videos">فيديوهات</a>
         <a class="chip" href="#design-ref">مراجع تصميم</a>
         <a class="chip" href="#our-work">شغلنا</a>
         <a class="chip" href="#senyorita">سينيوريتا</a>
@@ -146,6 +147,31 @@ img,video{display:block;max-width:100%}
 </nav>
 
 <main class="wrap">
+    <section class="group" id="videos">
+      <header class="group-head">
+        <h2>فيديوهات</h2>
+        <span class="en">Videos</span>
+        <span class="count">1</span>
+      </header>
+      <div class="grid">
+      <article class="card" id="kushk-ad-30s">
+        <div class="media" data-ar="9/16"><video class="player" controls playsinline preload="none" poster="thumbs/kushk-ad-30s.webp" data-src="assets/kushk-ad-30s-2821956d.mp4"></video>
+        <button class="thumb-btn" type="button" aria-label="شغّل إعلان الكشك — الموقع والطلب">
+          <img src="thumbs/kushk-ad-30s.webp" alt="إعلان الكشك — الموقع والطلب" loading="lazy" decoding="async" width="640" height="360">
+          <span class="play" aria-hidden="true"></span>
+          <span class="badge">فيديو</span>
+        </button></div>
+        <div class="body">
+          <h3>إعلان الكشك — الموقع والطلب</h3>
+          <p class="meta">20 ديسمبر 2026 · 7.1 MB · فيديو</p>
+          <a class="dl" href="assets/kushk-ad-30s-2821956d.mp4" download="kushk-ad-30s.mp4">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            تحميل
+          </a>
+        </div>
+      </article>
+      </div>
+    </section>
     <section class="group" id="design-ref">
       <header class="group-head">
         <h2>مراجع تصميم</h2>

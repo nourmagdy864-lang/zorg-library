@@ -12,6 +12,7 @@ AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو",
              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
 PROJECTS = [
+    ("videos", "فيديوهات", "Videos"),
     ("design-ref", "مراجع تصميم", "Design References"),
     ("our-work", "شغلنا", "Our Work"),
     ("senyorita", "سينيوريتا", "Senyorita"),

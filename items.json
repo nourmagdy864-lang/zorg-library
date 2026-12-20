@@ -268,5 +268,18 @@
     "download_name": "landing-kit-clinic.jpg",
     "date": "2026-12-19",
     "ar": "16/9"
+  },
+  {
+    "id": "kushk-ad-30s",
+    "project": "videos",
+    "kind": "video",
+    "kind_ar": "فيديو",
+    "title_ar": "إعلان الكشك — الموقع والطلب",
+    "title_en": "El Kushk ad — site & ordering (30s)",
+    "src": "kushk-ad-30s-2821956d.mp4",
+    "download_name": "kushk-ad-30s.mp4",
+    "date": "2026-12-20",
+    "ar": "9/16",
+    "poster_at": 0.6
   }
 ]
