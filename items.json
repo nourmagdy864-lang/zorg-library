@@ -293,7 +293,8 @@
     "download_name": "baba-coffee-three-cups.png",
     "date": "2026-12-25",
     "ar": "custom",
-    "css_ratio": "312 / 754"
+    "css_ratio": "312 / 754",
+    "preserve_alpha": true
   },
   {
     "id": "baba-coffee-cups-saucers",
@@ -306,7 +307,8 @@
     "download_name": "baba-coffee-cups-saucers.png",
     "date": "2026-12-25",
     "ar": "custom",
-    "css_ratio": "464 / 1374"
+    "css_ratio": "464 / 1374",
+    "preserve_alpha": true
   },
   {
     "id": "baba-coffee-scoop-pour",
@@ -319,6 +321,7 @@
     "download_name": "baba-coffee-scoop-pour.png",
     "date": "2026-12-25",
     "ar": "custom",
-    "css_ratio": "734 / 912"
+    "css_ratio": "734 / 912",
+    "preserve_alpha": true
   }
 ]

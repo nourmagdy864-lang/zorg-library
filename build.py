@@ -42,7 +42,8 @@ def ar_date(iso):
 
 def make_thumb(item):
     src = MEDIA / item["src"]
-    out = THUMBS / (item["id"] + ".webp")
+    suffix = ".png" if item.get("preserve_alpha") else ".webp"
+    out = THUMBS / (item["id"] + suffix)
     if not src.exists():
         return None
     if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
@@ -67,17 +68,23 @@ def make_thumb(item):
     else:
         from PIL import Image
         im = Image.open(src)
-        if im.mode in ("RGBA", "LA", "P"):
-            im = im.convert("RGBA")
-            bg = Image.new("RGB", im.size, (8, 8, 10))
-            bg.paste(im, mask=im.split()[-1])
-            im = bg
-        else:
-            im = im.convert("RGB")
         w = 640
-        if im.width > w:
-            im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        im.save(out, "WEBP", quality=76, method=6)
+        if item.get("preserve_alpha"):
+            im = im.convert("RGBA")
+            if im.width > w:
+                im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            im.save(out, "PNG", optimize=True)
+        else:
+            if im.mode in ("RGBA", "LA", "P"):
+                im = im.convert("RGBA")
+                bg = Image.new("RGB", im.size, (8, 8, 10))
+                bg.paste(im, mask=im.split()[-1])
+                im = bg
+            else:
+                im = im.convert("RGB")
+            if im.width > w:
+                im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            im.save(out, "WEBP", quality=76, method=6)
     return out
 
 
@@ -100,7 +107,8 @@ def build():
         it["bytes"] = (MEDIA / it["src"]).stat().st_size
         it["size"] = human_size(it["bytes"])
         it["date_ar"] = ar_date(it["date"])
-        it["thumb"] = (it["id"] + ".webp") if make_thumb(it) else None
+        thumb_path = make_thumb(it)
+        it["thumb"] = thumb_path.name if thumb_path else None
 
     items.sort(key=lambda i: (i["date"] + "-00" if len(i["date"]) == 7 else i["date"]), reverse=True)
 
@@ -114,6 +122,7 @@ def build():
         t = f"thumbs/{it['thumb']}" if it["thumb"] else ""
         css_ratio = it.get("css_ratio")
         aspect_style = f' style="aspect-ratio:{css_ratio}"' if css_ratio else ""
+        media_class = "media cutout-media" if it.get("preserve_alpha") else "media"
         badge = '<span class="badge">فيديو</span>' if it["kind"] == "video" else '<span class="badge">صورة</span>'
         if it["kind"] == "video":
             media = f'''<video class="player" controls playsinline preload="none" poster="{t}" data-src="assets/{it['src']}"></video>
@@ -128,7 +137,7 @@ def build():
           {badge}
         </a>'''
         return f'''      <article class="card" id="{it['id']}">
-        <div class="media" data-ar="{it['ar']}"{aspect_style}>{media}</div>
+        <div class="{media_class}" data-ar="{it['ar']}"{aspect_style}>{media}</div>
         <div class="body">
           <h3>{it['title_ar']}</h3>
           <p class="meta">{it['date_ar']} · {it['size']} · {it['kind_ar']}</p>
