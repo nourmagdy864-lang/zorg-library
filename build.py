@@ -13,6 +13,7 @@ AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو",
 
 PROJECTS = [
     ("videos", "فيديوهات", "Videos"),
+    ("baba-cafe", "بابا كافيه", "Baba Cafe"),
     ("design-ref", "مراجع تصميم", "Design References"),
     ("our-work", "شغلنا", "Our Work"),
     ("senyorita", "سينيوريتا", "Senyorita"),
@@ -111,6 +112,8 @@ def build():
 
     def card(it):
         t = f"thumbs/{it['thumb']}" if it["thumb"] else ""
+        css_ratio = it.get("css_ratio")
+        aspect_style = f' style="aspect-ratio:{css_ratio}"' if css_ratio else ""
         badge = '<span class="badge">فيديو</span>' if it["kind"] == "video" else '<span class="badge">صورة</span>'
         if it["kind"] == "video":
             media = f'''<video class="player" controls playsinline preload="none" poster="{t}" data-src="assets/{it['src']}"></video>
@@ -125,7 +128,7 @@ def build():
           {badge}
         </a>'''
         return f'''      <article class="card" id="{it['id']}">
-        <div class="media" data-ar="{it['ar']}">{media}</div>
+        <div class="media" data-ar="{it['ar']}"{aspect_style}>{media}</div>
         <div class="body">
           <h3>{it['title_ar']}</h3>
           <p class="meta">{it['date_ar']} · {it['size']} · {it['kind_ar']}</p>

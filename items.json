@@ -281,5 +281,44 @@
     "date": "2026-12-20",
     "ar": "9/16",
     "poster_at": 0.6
+  },
+  {
+    "id": "baba-coffee-three-cups",
+    "project": "baba-cafe",
+    "kind": "image",
+    "kind_ar": "صورة",
+    "title_ar": "٣ أكواب قهوة",
+    "title_en": "Three coffee cups",
+    "src": "baba-coffee-three-cups.png",
+    "download_name": "baba-coffee-three-cups.png",
+    "date": "2026-12-25",
+    "ar": "custom",
+    "css_ratio": "312 / 754"
+  },
+  {
+    "id": "baba-coffee-cups-saucers",
+    "project": "baba-cafe",
+    "kind": "image",
+    "kind_ar": "صورة",
+    "title_ar": "أكواب على الأطباق",
+    "title_en": "Coffee cups on saucers",
+    "src": "baba-coffee-cups-saucers.png",
+    "download_name": "baba-coffee-cups-saucers.png",
+    "date": "2026-12-25",
+    "ar": "custom",
+    "css_ratio": "464 / 1374"
+  },
+  {
+    "id": "baba-coffee-scoop-pour",
+    "project": "baba-cafe",
+    "kind": "image",
+    "kind_ar": "صورة",
+    "title_ar": "سكوب بن",
+    "title_en": "Coffee scoop",
+    "src": "baba-coffee-scoop-pour.png",
+    "download_name": "baba-coffee-scoop-pour.png",
+    "date": "2026-12-25",
+    "ar": "custom",
+    "css_ratio": "734 / 912"
   }
 ]
